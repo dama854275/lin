@@ -377,11 +377,11 @@
 
 			<!-- 요약(그래프 오른쪽) -->
 			<div class="w-full lg:w-[160px] ml-auto flex flex-col gap-3 lg:items-end lg:text-right">
-				<div class="w-full rounded-lg bg-blue-100 border border-blue-200 px-4 py-3">
+				<div class="stat-card stat-card-blue w-full rounded-lg bg-blue-100 border border-blue-200 px-4 py-3">
 					<p class="monitor-card-title text-xs font-medium text-blue-700 mb-0.5">{periodLabel} 합계</p>
 					<p class="text-xl font-bold text-blue-900">{formatFull(sevenDaySum)}</p>
 				</div>
-				<div class="w-full rounded-lg bg-slate-100 border border-slate-200 px-4 py-3">
+				<div class="stat-card stat-card-slate w-full rounded-lg bg-slate-100 border border-slate-200 px-4 py-3">
 					<p class="monitor-card-title text-xs font-medium text-slate-500 mb-0.5">일평균</p>
 					<p class="text-xl font-bold text-slate-800">
 						{#if sevenDayAvg === null}-{:else}{formatFull(sevenDayAvg)}{/if}
@@ -389,7 +389,7 @@
 				</div>
 				{#if displayItems.length > 0}
 					{@const peak = displayItems.reduce((a, b) => (a.total >= b.total ? a : b), displayItems[0])}
-					<div class="w-full rounded-lg bg-amber-100 border border-amber-200 px-4 py-3">
+					<div class="stat-card stat-card-amber w-full rounded-lg bg-amber-100 border border-amber-200 px-4 py-3">
 						<p class="monitor-card-title text-xs font-medium text-amber-700 mb-0.5">최고 획득일</p>
 						<p class="text-sm font-semibold text-amber-900">{formatKstChartDateLabel(peak.date)}</p>
 						<p class="text-lg font-bold text-amber-950">{formatFull(peak.total)}</p>

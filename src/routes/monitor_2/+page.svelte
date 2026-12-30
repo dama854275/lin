@@ -781,7 +781,7 @@
 
 	<!-- 통계 섹션 -->
 	{#if !loading && !error && referredMembers.length > 0}
-		<div class="bg-white rounded-lg shadow-md p-4 md:p-6 mb-6">
+		<div class="monitor-card-theme bg-white rounded-lg shadow-md p-4 md:p-6 mb-6">
 			<div class="border-b border-gray-200 pb-6 mb-6">
 				<DailyAdenaEarningsChart
 					items={dailyEarningsChartItems}
@@ -797,7 +797,7 @@
 			<h4 class="text-base md:text-lg font-semibold text-gray-800 mb-4">요약</h4>
 			<div class="flex flex-col md:flex-row gap-4 items-stretch md:items-start w-full min-w-0">
 				<!-- 아이템별 개수 -->
-				<div class="bg-green-100 rounded-lg p-3 md:p-4 w-full md:w-[32%] md:max-w-[420px] min-w-0 shrink">
+				<div class="stat-card stat-card-violet bg-green-100 rounded-lg p-3 md:p-4 w-full md:w-[32%] md:max-w-[420px] min-w-0 shrink">
 					<h4 class="text-base font-bold text-gray-600 mb-2">아이템별 보유 개수</h4>
 					<div class="max-h-48 overflow-y-scroll item-scrollbar pr-4" style="scrollbar-width: auto; scrollbar-color: #10b981 #d1fae5;">
 						{#if Object.keys(statistics.itemCounts).length === 0}
@@ -816,14 +816,14 @@
 				</div>
 
 				<div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4 flex-1 min-w-0 w-full">
-						<div class="order-1 md:order-1 bg-blue-100 rounded-lg p-3 md:p-4 min-h-0 md:min-h-[110px] min-w-0">
+						<div class="stat-card stat-card-blue order-1 md:order-1 bg-blue-100 rounded-lg p-3 md:p-4 min-h-0 md:min-h-[110px] min-w-0">
 							<h4 class="text-base font-bold text-gray-600 mb-2 break-words">전체 보유 아데나</h4>
 							<p class="text-xl md:text-2xl font-bold text-blue-700 whitespace-nowrap">
 								{formatMoney(statistics.totalMoney.toString())}
 							</p>
 						</div>
 
-						<div class="order-3 md:order-2 bg-emerald-100 rounded-lg p-3 md:p-4 min-h-0 md:min-h-[110px] min-w-0">
+						<div class="stat-card stat-card-mint order-3 md:order-2 bg-emerald-100 rounded-lg p-3 md:p-4 min-h-0 md:min-h-[110px] min-w-0">
 							<h4 class="text-base font-bold text-gray-600 mb-2 break-words">오늘 획득 합계</h4>
 							<p class="text-xl md:text-2xl font-bold text-emerald-700 whitespace-nowrap">
 								{formatMoney(totalEarnedToday.toString())}
@@ -831,21 +831,21 @@
 							<p class="text-xs text-gray-500 mt-1">현재 진행 중</p>
 						</div>
 
-						<div class="order-5 md:order-3 bg-orange-100 rounded-lg p-3 md:p-4 min-h-0 md:min-h-[110px] min-w-0">
+						<div class="stat-card stat-card-amber order-5 md:order-3 bg-orange-100 rounded-lg p-3 md:p-4 min-h-0 md:min-h-[110px] min-w-0">
 							<h4 class="text-base font-bold text-gray-600 mb-2 break-words">어제 획득 합계</h4>
 							<p class="text-xl md:text-2xl font-bold text-orange-700 whitespace-nowrap">
 								{formatMoney(totalEarnedYesterday.toString())}
 							</p>
 						</div>
 
-						<div class="order-2 md:order-4 bg-slate-100 rounded-lg p-3 md:p-4 min-h-0 md:min-h-[110px] min-w-0">
+						<div class="stat-card stat-card-blue order-2 md:order-4 bg-slate-100 rounded-lg p-3 md:p-4 min-h-0 md:min-h-[110px] min-w-0">
 							<h4 class="text-base font-bold text-gray-600 mb-2 leading-snug break-words">평균 레벨</h4>
 							<p class="text-xl md:text-2xl font-bold text-slate-800 whitespace-nowrap">
 								{#if avgLevel === null}-{:else}{avgLevel}{/if}
 							</p>
 						</div>
 
-						<div class="order-4 md:order-5 bg-emerald-100 rounded-lg p-3 md:p-4 min-h-0 md:min-h-[110px] min-w-0">
+						<div class="stat-card stat-card-mint order-4 md:order-5 bg-emerald-100 rounded-lg p-3 md:p-4 min-h-0 md:min-h-[110px] min-w-0">
 							<h4 class="text-base font-bold text-gray-600 mb-2 leading-snug break-words">오늘 평균 획득</h4>
 							<p class="text-xl md:text-2xl font-bold text-emerald-700 whitespace-nowrap">
 								{#if avgEarnedToday === null}-{:else}{formatMoney(avgEarnedToday.toString())}{/if}
@@ -853,7 +853,7 @@
 							<p class="text-xs text-gray-500 mt-1">현재 진행 중</p>
 						</div>
 
-						<div class="order-6 md:order-6 bg-orange-100 rounded-lg p-3 md:p-4 min-h-0 md:min-h-[110px] min-w-0">
+						<div class="stat-card stat-card-amber order-6 md:order-6 bg-orange-100 rounded-lg p-3 md:p-4 min-h-0 md:min-h-[110px] min-w-0">
 							<h4 class="text-base font-bold text-gray-600 mb-2 leading-snug break-words">어제 평균 획득</h4>
 							<p class="text-xl md:text-2xl font-bold text-orange-700 whitespace-nowrap">
 								{#if avgEarnedYesterday === null}-{:else}{formatMoney(avgEarnedYesterday.toString())}{/if}

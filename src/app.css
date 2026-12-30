@@ -279,3 +279,37 @@ html.dark .monitor-member-row:hover {
 		max-width: 100%;
 	}
 }
+
+/* Monitor dashboard cards: retain the page/panel colors and light theme. */
+html.dark .monitor-card-theme .stat-card {
+	background-color: #202731;
+	border: 1px solid #4b5563;
+	border-top: 3px solid var(--stat-accent, #94a3b8);
+}
+html.dark .monitor-card-theme .stat-card-violet { --stat-accent: #a78bfa; }
+html.dark .monitor-card-theme .stat-card-blue { --stat-accent: #60a5fa; }
+html.dark .monitor-card-theme .stat-card-mint { --stat-accent: #5eead4; }
+html.dark .monitor-card-theme .stat-card-amber { --stat-accent: #fbbf24; }
+html.dark .monitor-card-theme .stat-card-slate { --stat-accent: #94a3b8; }
+
+html.dark .monitor-card-theme .stat-card p,
+html.dark .monitor-card-theme .stat-card span {
+	color: #f3f4f6;
+}
+html.dark .monitor-card-theme .stat-card .text-gray-500 {
+	color: #94a3b8;
+}
+html.dark .monitor-card-theme .item-scrollbar {
+	scrollbar-color: #64748b #202731 !important;
+}
+html.dark .monitor-card-theme .item-scrollbar::-webkit-scrollbar,
+html.dark .monitor-card-theme .item-scrollbar::-webkit-scrollbar-track {
+	background-color: #202731;
+}
+html.dark .monitor-card-theme .item-scrollbar::-webkit-scrollbar-thumb {
+	background-color: #64748b;
+	border-color: #202731;
+}
+html.dark .monitor-card-theme .item-scrollbar::-webkit-scrollbar-thumb:hover {
+	background-color: #94a3b8;
+}
