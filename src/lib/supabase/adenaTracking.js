@@ -4,9 +4,14 @@ import {
 	hasAdenaChanged,
 	calculateHeldEarnedDelta
 } from '$lib/utils/parseAdena';
+import { parseSetValue } from '$lib/utils/parseSetValue';
+import { isValidHeldAdena } from '$lib/utils/validAdena';
 
 /** set_value_1 저장 후 보유아데나 증가분만 adena_daily 에 누적 */
 export async function recordAdenaSnapshotFromSetValue1(supabase, email, setValue1Text) {
+	if (!isValidHeldAdena(parseSetValue(setValue1Text).money)) {
+		return { ok: true, inserted: false, skipped: 'invalid_held_adena' };
+	}
 	const adena = extractAdenaFromSetValue1(setValue1Text);
 
 	const { data: prevRows, error: prevError } = await supabase

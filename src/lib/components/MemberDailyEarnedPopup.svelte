@@ -1,4 +1,5 @@
 <script>
+	import MemberAdenaDecreases from './MemberAdenaDecreases.svelte';
 	import { formatEmailDisplay } from '$lib/utils/formatEmail';
 	import { formatKstChartDateLabel, getKstDateString, getKstRecentDateStrings } from '$lib/utils/parseAdena';
 	import { EARNED_CHART_DAYS, EARNED_CHART_ZERO_DATES } from '$lib/utils/fetchEarnedDailyRange';
@@ -79,7 +80,7 @@
 	tabindex="-1"
 >
 	<div
-		class="bg-white rounded-lg shadow-xl p-5 w-full max-w-sm mx-4 max-h-[80vh] overflow-y-auto"
+		class="bg-white rounded-lg shadow-xl p-5 w-full {currencyLabel === '아데나' ? 'max-w-3xl' : 'max-w-sm'} mx-4 max-h-[80vh] overflow-y-auto"
 		on:click|stopPropagation
 	>
 		<div class="flex justify-between items-start mb-4 gap-3">
@@ -99,6 +100,9 @@
 			</button>
 		</div>
 
+		<div class={currencyLabel === '아데나' ? 'grid grid-cols-1 md:grid-cols-2 gap-5' : ''}>
+		<section class="min-w-0">
+		{#if currencyLabel === '아데나'}<h4 class="text-base font-semibold text-gray-900 mb-3">일별 획득</h4>{/if}
 		{#if loading}
 			<p class="text-gray-500 text-sm py-6 text-center">불러오는 중...</p>
 		{:else if error}
@@ -121,5 +125,12 @@
 				{/each}
 			</div>
 		{/if}
+		</section>
+		{#if currencyLabel === '아데나'}
+			<div class="border-t md:border-t-0 md:border-l border-gray-200 pt-5 md:pt-0 md:pl-5">
+				<MemberAdenaDecreases {email} />
+			</div>
+		{/if}
+		</div>
 	</div>
 </div>
