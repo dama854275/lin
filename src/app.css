@@ -286,11 +286,16 @@ html.dark .monitor-card-theme .stat-card {
 	border: 1px solid #4b5563;
 	border-top: 3px solid var(--stat-accent, #94a3b8);
 }
-html.dark .monitor-card-theme .stat-card-violet { --stat-accent: #a78bfa; }
-html.dark .monitor-card-theme .stat-card-blue { --stat-accent: #60a5fa; }
-html.dark .monitor-card-theme .stat-card-mint { --stat-accent: #5eead4; }
-html.dark .monitor-card-theme .stat-card-amber { --stat-accent: #fbbf24; }
-html.dark .monitor-card-theme .stat-card-slate { --stat-accent: #94a3b8; }
+html.dark .monitor-card-theme .stat-card-violet { --stat-accent: #a78bfa; --stat-title: #c4b5fd; }
+html.dark .monitor-card-theme .stat-card-blue { --stat-accent: #60a5fa; --stat-title: #93c5fd; }
+html.dark .monitor-card-theme .stat-card-mint { --stat-accent: #5eead4; --stat-title: #5eead4; }
+html.dark .monitor-card-theme .stat-card-amber { --stat-accent: #fbbf24; --stat-title: #fcd34d; }
+html.dark .monitor-card-theme .stat-card-slate { --stat-accent: #94a3b8; --stat-title: #cbd5e1; }
+
+html.dark .monitor-card-theme .stat-card h4,
+html.dark .monitor-card-theme .stat-card .monitor-card-title {
+	color: var(--stat-title, #f3f4f6) !important;
+}
 
 html.dark .monitor-card-theme .stat-card p,
 html.dark .monitor-card-theme .stat-card span {
