@@ -42,7 +42,8 @@
 	});
 
 	// 현재 경로/사용자/레벨 상태
-	$: isPublicRoute = publicRoutes.some((route) => $page.url.pathname.startsWith(route));
+	$: isManualRoute = $page.url.pathname === '/manual' || $page.url.pathname === '/manual/';
+	$: isPublicRoute = isManualRoute || publicRoutes.some((route) => $page.url.pathname.startsWith(route));
 	$: currentPath = $page.url.pathname;
 	$: currentUser = $user;
 	$: isAuthReady = $authReady;
@@ -121,7 +122,8 @@
 		currentUser &&
 		isLevel3 &&
 		level3AllowedPath &&
-		currentPath !== level3AllowedPath
+		currentPath !== level3AllowedPath &&
+		!isManualRoute
 	) {
 		goto(level3AllowedPath);
 	}
@@ -130,14 +132,16 @@
 	// 이동 시 페이지가 마운트되지 않고, F5를 눌러야만 보이는 상태가 됩니다.
 </script>
 
-{#if !isPublicRoute}
+{#if !isPublicRoute || isManualRoute}
 	<div class="min-h-screen bg-[#f6f7f8] flex flex-col">
 		<!-- 상단 가로 메뉴 -->
 		<header class="bg-white shadow-md">
 			<div class="flex items-center gap-3 sm:gap-8 px-3 sm:px-6 py-3 sm:py-4">
 				<h1 class="text-base sm:text-xl font-bold text-gray-800 whitespace-nowrap">리니지 클래식</h1>
 				<nav class="flex flex-row flex-wrap items-center gap-2">
-					{#if currentUser && currentUserLevel === null}
+					{#if !currentUser && isManualRoute}
+						<a href="/login" class="px-3 py-1.5 sm:px-4 sm:py-2 text-sm sm:text-base rounded-lg text-gray-700 hover:bg-gray-100">로그인</a>
+					{:else if currentUser && currentUserLevel === null}
 						<!-- 로그인 중 등급 로딩 중일 때는 메뉴를 잠시 숨김 (깜빡임 방지) -->
 					{:else if isLevel3 && level3AllowedPath}
 						<a
@@ -165,6 +169,10 @@
 						>
 							캐릭터 모니터링
 						</a>
+					{/if}
+					{#if isManualRoute || (currentUser && isLevelAllowed && (!isLevel3 || level3AllowedPath))}
+						<a href="/manual" aria-current={currentPath === '/manual' ? 'page' : undefined}
+							class="px-3 py-1.5 sm:px-4 sm:py-2 text-sm sm:text-base rounded-lg transition-colors whitespace-nowrap {currentPath === '/manual' ? 'bg-blue-100 text-blue-700 font-medium' : 'text-gray-700 hover:bg-gray-100'}">사용 설명서</a>
 					{/if}
 				</nav>
 			</div>

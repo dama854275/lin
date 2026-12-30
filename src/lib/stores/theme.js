@@ -15,7 +15,7 @@ function readStoredTheme() {
 export const theme = writable(readStoredTheme());
 
 function isThemeablePath(pathname = browser ? window.location.pathname : '') {
-	return pathname === '/monitor' || pathname === '/monitor_2';
+	return pathname === '/monitor' || pathname === '/monitor_2' || pathname === '/manual';
 }
 
 export function applyDocumentTheme(isDark) {
